@@ -1,87 +1,47 @@
-- I want to build an Excel template for a business
+# Chicken 'n' Co — Restaurant Sales Tracker (Excel Template)
 
-- For chicken and co restaurant -> Think of it as Los Pollos Hermanos
-- lol
+## 📌 Project Overview
+A fully functional Excel template designed for a restaurant business to track daily sales, manage inventory (opening/closing stock), and analyze product performance over a 7-day week. Built with a focus on data integrity, automated workflows, and visual reporting.
 
-- For the header, i used Chicken 'n' More
-- i also used merge center to center it
-- i increased the font, added fill color
+## 🎯 Purpose
+This template helps restaurant owners:
+- Track daily sales and revenue
+- Automate opening/closing stock calculations
+- Analyze product performance across the week
+- Identify "Strong Market Fit" vs "Cash Cow" products
+- Make data-driven decisions on inventory and pricing
 
-    HOW TO ?
-Click into cell A1
-Type: Chicken 'n' More
-Select A1:Z1
-Home tab → Merge & Center (the button with the "a" and arrows)
+## 🛠️ Tools Used
+| Tool | Purpose |
+|------|---------|
+| Microsoft Excel | Template design, formulas, charts, protection |
+| Named Ranges | Cross-sheet data linking |
+| INDIRECT & CHOOSE | Dynamic sheet references |
+| Data Validation | Locked headers and formula cells |
 
-- Font type is calibri, made it bold across the row and column header
-- have a look at the prototype.xlsx file
-- the new working file is now 'prototype_1'
 
-- i also converted the template into a table
-- i highlighted the concerned cells and click on the insert tab
-- then i selected tables
 
-- For the column headers, eg, meat pie, doughnut and all
-- i made all the headers read-only, they can't be edited
+## 🧩 Template Components
 
-    HOW TO ?
-Click the Select All button (the little triangle in the top-left corner of the sheet, above Row 1 and left of Column A). This selects every cell on the sheet.
+### 1. Header & Branding
+- **Header:** "Chicken 'n' More" merged across A1:Z1
+- **Formatting:** Calibri, bold, custom fill color
+- **Method:** `Home → Merge & Center`
 
-- Right-click anywhere → Format Cells → Protection tab.
-- UNCHECK the box that says "Locked". Click OK. (We do this because we want to lock ONLY specific cells, not the whole sheet).
-- Now, select just Row 1 (your Table headers).
-- Right-click → Format Cells → Protection tab.
-- CHECK the box that says "Locked". Click OK.
-- Go to the Review tab on the ribbon → Click Protect Sheet.
-- In the pop-up box, make sure "Select locked cells" is checked, and "Select - unlocked cells" is also checked. Enter a password (e.g., 123) if you want, or leave it blank to just lock it without a password. Click OK.
+### 2. Daily Sales Sheets (Day One – Day Seven)
+Each day sheet contains:
+- Product columns (Meat Pie, Doughnut, Chicken Pie, etc.)
+- Opening Stock, Sold, Closing Stock
+- Total Revenue per day
 
-- i locked the total, total revenue and closing stock cells, i added a password
-- for protecting the sheet
-- Ok,i actually unlocked all
-- for now, lets focus on building the workflow, when we're done,
-- we can now protect
-- i have built the working logic in sheet_one (call it Day One)
-- so for Day Two, in its opening stock, we bring it the closong stock of day one
+**Automated Workflow:**
+- Day One's closing stock feeds into Day Two's opening stock
+- Linked via `=Day Four!B6` style references
+- Revenue recorded in cell `B9` on each day sheet
 
-- i also used named ranges, selected day one's B6-L6 and called it day_one_closing, we only use this named range for now at least
+### 3. Analysis Sheet
+The final sheet aggregates all 7 days into a single view.
 
-- so in the day two sheet, in the first opening_stock cell
-- i just type "=day_one_closing" and hit enter
-
-- Currently at Day Five sheet, earlier, we agreed to turn the closing stock
-of previous day to named ranges and import it into the open stock of the next day
-
-- i don't think that flies anymore
-- i imported it manually now, '=Day Four'!B6 
-- did this for the rest, 
-
-- i am already at day seven, done the analysis of day seven already , revenue, sold and all
-
-- Final Sheet, Analysis sheet
-- i used a single formula to pull the revenue of each day, from day one - seven
-
-- =INDIRECT("'Day " & CHOOSE(ROW(A3)-1, "One", "Two", "Three", "Four", "Five", "Six", "Seven") & "'!B9")
-- since all the revenue are recorded in cell B9 on each sheet
-
-- next, i moved on to the product analysis, still on the same Analysis sheet
-- to look at how each product performed over the week
-
-- take a look at the analysis sheet
-- next, i'll add the price of each prod, and make a chart out of it
-
-- in the product analysis section, i used formula to extract amount
-of each sold in every day, for the last 7 days
-
-- meat pie, chicken pie, etc
-then i summed it up
-- i then created 2 charts, i looking at strong market fit
-other looking at cash cows (premium products)
-- though sold in little quantities compared to strong market fit products, eg
-- doughnuts, which are cheap but sold high, due to high demand
-- cash cows still contribute immensely to the overall week revenue
-- eg L & Z yoghurt
-
-- i have locked all the cells in each day in which i performed some calc or
-- used formulas, for extraction
-
-password, X password for chats
+**Key Formula — Daily Revenue Extraction:**
+```excel
+=INDIRECT("'Day " & CHOOSE(ROW(A3)-1, "One", "Two", "Three", "Four", "Five", "Six", "Seven") & "'!B9")
