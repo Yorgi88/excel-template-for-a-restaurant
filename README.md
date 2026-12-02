@@ -45,3 +45,43 @@ The final sheet aggregates all 7 days into a single view.
 **Key Formula — Daily Revenue Extraction:**
 ```excel
 =INDIRECT("'Day " & CHOOSE(ROW(A3)-1, "One", "Two", "Three", "Four", "Five", "Six", "Seven") & "'!B9")
+```
+
+
+## 🖼️ Screenshots
+
+### 1. Template Overview
+![Template Overview](images/chicken%20co%20day%204.PNG)
+*Full view of the Chicken 'n' More daily sales tracker*
+
+---
+
+### 2. Product Analysis
+![Product Analysis](images/product%20analysis.PNG)
+*Weekly product performance breakdown with totals per product*
+
+---
+
+### 3. Daily Revenue Review
+![Daily Revenue Review](images/daily%20revenue.PNG)
+*Revenue extracted from all 7 day sheets into a single view*
+
+---
+
+### 4. Product Performance Charts
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/high demand.PNG" alt="High Demand Products" width="100%"/></td>
+    <td width="50%"><img src="images/cash cows.PNG" alt="Cash Cow Products" width="100%"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>High Demand Products</b><br/><i>High volume, low price (e.g., Doughnuts)</i></td>
+    <td align="center"><b>Cash Cows</b><br/><i>Low volume, high revenue (e.g., L & Z Yoghurt)</i></td>
+  </tr>
+</table>
+
+
+### 5. 7-day analysis 
+![Weekly Review](images/weekly%20analysis.PNG)
+*Out of the entire 7-day operation, the best sales recorded was in day 4 -- over #1.3 million*
